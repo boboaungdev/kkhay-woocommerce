@@ -5,7 +5,7 @@ Tags: crypto, payment gateway, woocommerce, usdt, usdc
 Requires at least: 6.0
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.0.4
+Stable tag: 1.0.5
 License: MIT
 License URI: https://opensource.org/licenses/MIT
 
@@ -19,7 +19,7 @@ Accept payments directly to your wallet in stablecoins and popular cryptocurrenc
 
 ### 🌟 Key Features
 
-* **Multi-Chain Stablecoins**: Accept USDT & USDC across BNB Smart Chain (BSC), Polygon, Arbitrum, Base, and Ethereum mainnet.
+* **Multi-Chain Support (Default Base / USDC)**: Accept ERC-20/BEP-20 tokens (USDT, USDC, etc.) and native coins across 185+ EVM networks (default: Base / USDC). Non-EVM networks (TRON, Solana, TON, Bitcoin, Dogecoin, Litecoin, XRP, Bitcoin Cash) accept native coins only (TRX, SOL, TON, BTC, DOGE, LTC, XRP, BCH).
 * **Native Tokens**: Accept BNB and ETH directly.
 * **Non-Custodial & Sovereign**: Receive payments directly into your own wallets — no third-party freezes or chargebacks.
 * **Hosted Checkout Experience**: Seamless, mobile-responsive checkout UI with dynamic QR codes, real-time blockchain monitoring, and multi-network selectors.
@@ -45,7 +45,7 @@ This plugin relies on an external service — the **K Khay Payment Gateway API**
 2. Activate the plugin through the **Plugins** menu in WordPress.
 3. Navigate to **WooCommerce &rarr; Settings &rarr; Payments**.
 4. Click on **K Khay Crypto Gateway** to configure settings.
-5. Enter your **Gateway API Key** and **Webhook / IPN Secret** from your [K Khay Dashboard](https://kkhay.com).
+5. Enter your **Gateway API Key** and **Webhook / IPN Secret** (both required) from your [K Khay Dashboard](https://kkhay.com).
 6. Copy the displayed IPN URL into your K Khay Dashboard under Webhook Settings.
 7. Save changes and start accepting crypto payments!
 
@@ -64,6 +64,14 @@ No. Blockchain payments are irreversible, completely eliminating fraudulent char
 You can generate your gateway API keys and IPN webhook secret from your [K Khay Gateway Dashboard](https://kkhay.com).
 
 == Changelog ==
+
+= 1.0.5 =
+* Security: Fail closed on webhooks when the Webhook / IPN Secret is empty (HTTP 503).
+* Security: Require both Gateway API Key and Webhook / IPN Secret before enabling checkout (classic and Blocks), with an admin warning notice if misconfigured.
+* Security: Verify payment method ownership, stored `_kkhay_invoice_id` binding, currency, and expected amount before calling `payment_complete()`.
+* Security: Credit to miielp for responsibly disclosing the empty IPN secret webhook bypass.
+* Sync: Added support for `payment.paid`, `payment.finished`, `payment.confirming`, `payment.failed`, and `invoice.canceled` events (plus legacy aliases) and snake_case webhook payload fields.
+* Sync: Send top-level `customerName`, `customerEmail`, `amount`, and `currency` fields; surface HTTP 429 `Retry-After` guidance; document non-EVM native-only rule and `base`/`USDC` default.
 
 = 1.0.4 =
 * Multi-chain settlement expansion (USDT, USDC, BTC, ETH, SOL, TON, BNB, TRX, DOGE, XRP, LTC across 190+ chains).

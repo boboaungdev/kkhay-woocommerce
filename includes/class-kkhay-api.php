@@ -53,7 +53,7 @@ class Kkhay_API
         $headers = [
             'Accept'       => 'application/json',
             'x-api-key'    => $this->api_key,
-            'User-Agent'   => 'kkhay/1.0.4 (WordPress/' . get_bloginfo('version') . '; WooCommerce/' . (defined('WC_VERSION') ? WC_VERSION : 'unknown') . ')',
+            'User-Agent'   => 'kkhay/1.0.5 (WordPress/' . get_bloginfo('version') . '; WooCommerce/' . (defined('WC_VERSION') ? WC_VERSION : 'unknown') . ')',
         ];
 
         $args = [
@@ -103,6 +103,16 @@ class Kkhay_API
 
         if ($status_code >= 400) {
             $msg = is_array($decoded) ? ($decoded['message'] ?? $decoded['error'] ?? 'API error') : $raw_body;
+            if ((int) $status_code === 429) {
+                $retry_after = wp_remote_retrieve_header($response, 'retry-after');
+                if (empty($retry_after) && is_array($decoded) && isset($decoded['retryAfter'])) {
+                    $retry_after = (string) $decoded['retryAfter'];
+                }
+                if (!empty($retry_after) && is_numeric($retry_after)) {
+                    /* translators: 1: HTTP status code, 2: API error message, 3: Retry delay in seconds */
+                    throw new Exception(sprintf(esc_html__('K Khay API error (%1$d): %2$s (retry after %3$ds)', 'kkhay'), (int) $status_code, esc_html($msg), (int) $retry_after));
+                }
+            }
             /* translators: 1: HTTP status code, 2: API error message */
             throw new Exception(sprintf(esc_html__('K Khay API error (%1$d): %2$s', 'kkhay'), (int) $status_code, esc_html($msg)));
         }

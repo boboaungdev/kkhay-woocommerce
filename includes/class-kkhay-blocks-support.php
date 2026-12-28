@@ -25,7 +25,11 @@ final class Kkhay_Blocks_Support extends AbstractPaymentMethodType
 
     public function is_active(): bool
     {
-        return !empty($this->settings['enabled']) && 'yes' === $this->settings['enabled'];
+        $enabled    = !empty($this->settings['enabled']) && 'yes' === $this->settings['enabled'];
+        $api_key    = trim((string) ($this->settings['api_key'] ?? ''));
+        $ipn_secret = trim((string) ($this->settings['ipn_secret'] ?? ''));
+
+        return $enabled && '' !== $api_key && '' !== $ipn_secret;
     }
 
     public function get_payment_method_script_handles(): array

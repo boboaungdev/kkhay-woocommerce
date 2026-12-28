@@ -13,7 +13,7 @@ Accept non-custodial and custodial crypto payments (USDT, USDC, BNB, ETH on BSC,
 
 ## 🌟 Key Features
 
-* **Multi-Chain Stablecoins**: Accept USDT & USDC across BNB Smart Chain (BSC), Polygon, Arbitrum, Base, and Ethereum.
+* **Multi-Chain Support (Default Base / USDC)**: Accept ERC-20/BEP-20 tokens (USDT, USDC, etc.) and native coins across 185+ EVM networks. Non-EVM networks (TRON, Solana, TON, Bitcoin, Dogecoin, Litecoin, XRP, Bitcoin Cash) currently accept native coins only (TRX, SOL, TON, BTC, DOGE, LTC, XRP, BCH).
 * **Native Crypto**: Accept BNB and ETH directly.
 * **Zero Chargebacks**: Blockchain settlement eliminates fraudulent chargebacks permanently.
 * **Hosted Checkout Experience**: Seamless, responsive hosted checkout with live QR codes and multi-chain wallet selectors.
@@ -50,7 +50,7 @@ Accept non-custodial and custodial crypto payments (USDT, USDC, BNB, ETH on BSC,
    - **Title**: Payment method title shown to buyers (e.g. `Crypto (USDT, USDC, BNB, ETH via K Khay)`).
    - **Description**: Payment instructions shown when selected.
    - **Gateway API Key**: Paste your secret API key (`kkhay_live_...`) from your [K Khay Dashboard](https://kkhay.com).
-   - **Webhook / IPN Secret**: Enter your webhook secret key used to verify cryptographic signatures.
+   - **Webhook / IPN Secret (Required)**: Enter your webhook secret key used to verify HMAC-SHA256 signatures. Both the Gateway API Key and Webhook / IPN Secret are required to enable checkout and accept webhooks (fail-closed).
    - **Gateway API Base URL**: Defaults to `https://api.kkhay.com` (change only if self-hosting your K Khay node).
    - **Order Status on Payment**: Choose `Processing` (standard) or `Completed` (digital downloads).
 4. Copy the displayed **Instant Payment Notification (IPN) URL**:
